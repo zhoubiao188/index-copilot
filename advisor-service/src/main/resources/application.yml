@@ -1,0 +1,45 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: index-advisor-service
+  datasource:
+    url: jdbc:h2:mem:shadowlab;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;QUERY_CACHE_SIZE=0
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: 6
+      pool-name: shadow-lab-pool
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+lab:
+  seed-rows: 500000
+  benchmark-warmup: 10
+  benchmark-runs: 40
+  benchmark-inner-iterations: 10
+  max-index-columns: 4
+  min-improvement-percent: 30
+
+llm:
+  enabled: false
+  base-url: https://api.openai.com/v1
+  api-key: ""
+  model: gpt-4o-mini
+  timeout-seconds: 20
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.example.indexcopilot: INFO

@@ -1,0 +1,15 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: index-copilot-gateway
+
+advisor:
+  uri: http://localhost:8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
