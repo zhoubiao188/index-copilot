@@ -3,6 +3,8 @@
 > 让 AI 提索引建议，但别让它直接改库。
 >
 > **LLM 只提名，规则负责校验，影子库负责实测，最后停在人工审批门。**
+>
+> 配套文章（CSDN）：[别再让大模型直接写 CREATE INDEX](https://blog.csdn.net/qwe86314/article/details/171757114)
 
 ![架构](docs/architecture.png)
 
